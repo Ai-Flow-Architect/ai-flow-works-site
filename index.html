@@ -37,7 +37,7 @@ a{color:var(--blue)}
 /* header */
 header{position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:20}
 header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{font-weight:900;letter-spacing:.02em;color:var(--ink);text-decoration:none;font-size:17px}
+.logo-mark{border-radius:6px;display:block;flex:none}.logo{display:inline-flex;align-items:center;gap:8px;font-weight:900;letter-spacing:.02em;color:var(--ink);text-decoration:none;font-size:17px}
 nav a{color:var(--ink2);text-decoration:none;font-weight:500;margin-left:22px;font-size:15px}
 nav a:hover{color:var(--ink)}
 .nav-cta{margin-left:22px}
@@ -125,7 +125,7 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);font-size:13px;color
 footer a{color:var(--ink3)}
 .sr{position:absolute;left:-9999px}
 </style>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230c0c0c'/><rect x='4' y='4' width='24' height='24' rx='4' fill='%23f07840' opacity='.15'/><rect x='7' y='7' width='18' height='18' rx='3' fill='%23f07840' opacity='.3'/><rect x='11' y='11' width='10' height='10' rx='2' fill='%23f07840'/><circle cx='16' cy='16' r='3' fill='%230c0c0c'/><line x1='4' y1='11' x2='7' y2='11' stroke='%23f07840' stroke-width='1.5'/><line x1='4' y1='16' x2='7' y2='16' stroke='%23f07840' stroke-width='1.5'/><line x1='4' y1='21' x2='7' y2='21' stroke='%23f07840' stroke-width='1.5'/><line x1='25' y1='11' x2='28' y2='11' stroke='%23f07840' stroke-width='1.5'/><line x1='25' y1='16' x2='28' y2='16' stroke='%23f07840' stroke-width='1.5'/><line x1='25' y1='21' x2='28' y2='21' stroke='%23f07840' stroke-width='1.5'/><line x1='11' y1='4' x2='11' y2='7' stroke='%23f07840' stroke-width='1.5'/><line x1='16' y1='4' x2='16' y2='7' stroke='%23f07840' stroke-width='1.5'/><line x1='21' y1='4' x2='21' y2='7' stroke='%23f07840' stroke-width='1.5'/><line x1='11' y1='25' x2='11' y2='28' stroke='%23f07840' stroke-width='1.5'/><line x1='16' y1='25' x2='16' y2='28' stroke='%23f07840' stroke-width='1.5'/><line x1='21' y1='25' x2='21' y2='28' stroke='%23f07840' stroke-width='1.5'/></svg>" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-EDE4GD3W09"></script>
 <script>
@@ -150,7 +150,7 @@ footer a{color:var(--ink3)}
 
 <header>
   <div class="wrap">
-    <a class="logo" href="./">AI Flow Works</a>
+    <a class="logo" href="./"><img src="logo-mark.png" alt="" width="28" height="28" class="logo-mark">AI Flow Works</a>
     <nav aria-label="ページ内">
       <a href="#list">一覧</a>
       <a href="#calc">削減額を計算</a>
