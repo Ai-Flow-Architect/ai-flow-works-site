@@ -12,9 +12,11 @@
 <meta property="og:url" content="https://ai-flow-works.com/">
 <meta property="og:image" content="https://ai-flow-works.com/og.png">
 <link rel="canonical" href="https://ai-flow-works.com/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"AI Flow Works","alternateName":"AIフローワーク","url":"https://ai-flow-works.com/","logo":"https://ai-flow-works.com/logo-mark.png","image":"https://ai-flow-works.com/og.png","description":"AI・Webシステムで中小企業の業務の手作業を自動化する開発・運用サービス。実際に動く見本を困りごとから探せます。","areaServed":"JP","serviceType":"業務自動化の開発・保守"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet"></noscript>
 <style>
 /* ── Notion型（取締役確定 2026-10-28）: 白地・特大見出し・丸いボタン・実物の画面を大きく ── */
 :root{
@@ -60,6 +62,8 @@ nav a:hover{color:var(--ink)}
 /* reveal */
 .rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
 .rv.in{opacity:1;transform:none}
+/* 2026-12-13 表示の速さ：最初の画面はふわっと出さない（文章が見えるまでの時間＝Googleの評価の LCP が遅れていた） */
+.hero .rv{opacity:1;transform:none;transition:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.btn:hover{transform:none}}
 /* sections */
 section{padding:72px 0}
