@@ -3211,7 +3211,7 @@ n8n / Zapier / Notion / Slack / LINE / Google Sheets / kintone / Lark / ChatGPT 
   });
 
   sendBtn.addEventListener('click',()=>sendFreeMsg(inp.value));
-  inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendFreeMsg(inp.value)}});
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();sendFreeMsg(inp.value)}});
 
 })();
 
