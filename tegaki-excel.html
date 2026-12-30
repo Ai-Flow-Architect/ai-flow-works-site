@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light only">
+<title>手書きの表をエクセルに変換する3つの方法｜日本語の日報・点検表も</title>
+<meta name="description" content="手書きの表をエクセルに変換したい方へ。エクセル標準の「画像からのデータ」は日本語が対応文字に入っていません。数枚ならAIに読ませる方法、毎月たまる紙なら写真から表にする仕組みを、実際の画面つきで紹介します。">
+<meta property="og:title" content="手書きの表を、エクセルに変換。">
+<meta property="og:description" content="数枚なら自分で。毎月たまる紙なら仕組みで。日報・点検表・伝票の写真が行と列になるまでを、実際の画面でご覧ください。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai-flow-works.com/tegaki-excel.html">
+<meta property="og:image" content="https://ai-flow-works.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai-flow-works.com/tegaki-excel.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"手書きの表をエクセルに変換する3つの方法","inLanguage":"ja","image":"https://ai-flow-works.com/og.png","mainEntityOfPage":"https://ai-flow-works.com/tegaki-excel.html","author":{"@type":"Organization","name":"AI Flow Works","url":"https://ai-flow-works.com/"},"publisher":{"@type":"Organization","name":"AI Flow Works","logo":{"@type":"ImageObject","url":"https://ai-flow-works.com/logo-mark.png"}}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet"></noscript>
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+/* 色の役割：青＝押す所だけ／黄＝人が確かめる所だけ／緑＝エクセルの枠だけ */
+:root{
+  --bg:#fff;--bg2:#f7f7f5;--ink:#191919;--ink2:#4d4d4d;--ink3:#6b6b70;--line:#e6e6e3;
+  --blue:#1a6fc4;--blue-d:#145a9f;--check:#ffe88a;--sheet:#1d6f42;
+  --font:'Noto Sans JP',-apple-system,BlinkMacSystemFont,'Hiragino Sans',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--bg2)}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.8;-webkit-font-smoothing:antialiased}
+img,video{max-width:100%;height:auto;display:block}
+p,li,dd{text-wrap:pretty}
+a{color:var(--blue)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.nb{display:inline-block}
+.btn{display:inline-block;padding:15px 28px;border-radius:999px;font:700 16px/1.4 var(--font);text-align:center;text-decoration:none;border:0;cursor:pointer;background:var(--blue);color:#fff;transition:background .15s,transform .1s}
+.btn:hover{background:var(--blue-d)}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.6;cursor:default}
+:focus-visible{outline:3px solid #9cc6f5;outline-offset:2px}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:inline-flex;align-items:center;gap:8px;font-weight:900;color:var(--ink);text-decoration:none;font-size:16px;white-space:nowrap}
+.logo img{border-radius:6px}
+header .btn{padding:9px 18px;font-size:14px}
+
+.hero{padding:64px 0 72px}
+.hero h1{font-size:clamp(34px,8.6vw,84px);line-height:1.15;font-weight:900;letter-spacing:-.02em}
+.hero .sub{font-size:clamp(16px,1.7vw,20px);color:var(--ink2);margin:20px 0 28px;max-width:640px}
+.hero .cta{display:flex;gap:14px 24px;align-items:center;flex-wrap:wrap}
+
+/* 写真 → 表 */
+.demo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:center;margin-top:48px}
+.paper{position:relative;overflow:hidden;border-radius:10px;box-shadow:0 18px 50px rgba(25,25,25,.16)}
+.paper img{width:100%;height:auto}
+.scan{position:absolute;left:0;right:0;top:0;height:3px;background:var(--sheet);opacity:0}
+.play .scan{animation:scan 2.6s ease-in-out 1}
+@keyframes scan{0%{top:12%;opacity:1}90%{top:86%;opacity:1}100%{top:86%;opacity:0}}
+.sheet{border:1px solid var(--line);border-top:4px solid var(--sheet);border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 18px 50px rgba(25,25,25,.1)}
+.sheet .name{padding:8px 14px;font-size:13px;color:var(--ink3);background:var(--bg2);border-bottom:1px solid var(--line)}
+.sheet .x{overflow-x:auto}
+.sheet table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.5;font-variant-numeric:tabular-nums}
+.sheet th,.sheet td{border:1px solid var(--line);padding:7px 10px;text-align:left;white-space:nowrap;font-weight:400}
+.sheet th{background:var(--bg2);color:var(--ink2)}
+.sheet td.n{text-align:right}
+.sheet td.c{background:var(--check)}
+.wait tbody tr{opacity:0;transform:translateY(6px)}
+.wait tbody tr.in{opacity:1;transform:none;transition:opacity .35s,transform .35s}
+.cap{font-size:13px;color:var(--ink3);margin-top:12px}
+
+section{padding:76px 0}
+.band{background:var(--bg2)}
+h2{font-size:clamp(25px,3.6vw,42px);font-weight:900;line-height:1.35;letter-spacing:-.01em}
+h3{font-size:20px;line-height:1.5}
+.lead{color:var(--ink2);margin-top:16px;font-size:17px;max-width:720px}
+.src{font-size:13px;color:var(--ink3);margin-top:14px}
+.ways{margin-top:36px;border-top:2px solid var(--ink)}
+.way{display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px 32px;padding:26px 0;border-bottom:1px solid var(--line)}
+.way .when{font-weight:700}
+.way p{color:var(--ink2);margin-top:6px}
+.prompt{margin-top:30px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px}
+.prompt pre{white-space:pre-wrap;font:400 15px/1.9 var(--font);margin-bottom:18px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;align-items:center;margin-top:40px}
+.frame{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.frame video{width:100%;height:auto}
+ol.flow{list-style:none;counter-reset:s}
+ol.flow li{counter-increment:s;position:relative;padding:0 0 22px 46px}
+ol.flow li::before{content:counter(s);position:absolute;left:0;top:1px;width:30px;height:30px;border:1.5px solid var(--ink);border-radius:50%;text-align:center;line-height:27px;font-weight:700;font-size:14px}
+ol.flow p{color:var(--ink2)}
+.mark{background:var(--check);padding:0 .25em}
+.facts{margin-top:28px;border-top:2px solid var(--ink)}
+.facts div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 32px;padding:18px 0;border-bottom:1px solid var(--line)}
+.facts dt{font-weight:700}
+.facts dd{color:var(--ink2)}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+details:first-of-type{border-top:2px solid var(--ink);margin-top:32px}
+summary{font-weight:700;cursor:pointer}
+details p{color:var(--ink2);margin-top:10px}
+form{max-width:640px;margin:34px auto 0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px}
+label{display:block;font-weight:700;font-size:14px;margin:16px 0 6px}
+label:first-child{margin-top:0}
+label i{color:#b3261e;font-style:normal}
+input,select,textarea{width:100%;padding:12px 14px;border:1.5px solid #8b8b90;border-radius:8px;font:400 16px/1.5 var(--font);background:#fff;color:var(--ink)}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.row label{margin-top:16px}
+form .btn{width:100%;margin-top:20px}
+.hint{font-size:13px;color:var(--ink3);margin-top:10px}
+.msg{border-radius:8px;padding:14px;margin-top:14px;background:#e8f3ec}
+.msg.bad{background:#fdecea}
+[hidden]{display:none!important}
+.center{text-align:center}
+.center .lead{margin-left:auto;margin-right:auto}
+footer{padding:36px 0 48px;border-top:1px solid var(--line);background:var(--bg2);font-size:13px;color:var(--ink3)}
+footer a{color:var(--ink3);margin-right:16px}
+footer p+p{margin-top:8px}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
+.rv.in{opacity:1;transform:none}
+@media (max-width:820px){
+  .demo,.two{grid-template-columns:minmax(0,1fr)}
+  .way,.facts div{grid-template-columns:minmax(0,1fr)}
+  .hero{padding:40px 0 52px}
+  section{padding:56px 0}
+  .paper{max-width:420px;margin:0 auto}
+}
+@media (max-width:560px){.sheet table{font-size:11.5px}.sheet th,.sheet td{padding:6px 5px}.row{grid-template-columns:minmax(0,1fr);gap:0}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv,.wait tbody tr{opacity:1;transform:none;transition:none}
+  .play .scan{animation:none}
+  .btn:active{transform:none}
+}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EDE4GD3W09"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-EDE4GD3W09');
+</script>
+<script src="/src.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="/"><img src="/logo-mark.png" alt="" width="28" height="28">AI Flow Works</a>
+    <a class="btn" href="#ask">相談する</a>
+  </div>
+</header>
+
+<main>
+<div class="hero">
+  <div class="wrap">
+    <h1><span class="nb">手書きの表を、</span><br><span class="nb">エクセルに</span><span class="nb">変換。</span></h1>
+    <p class="sub">日報、点検表、伝票。スマホで撮った紙が、行と列の並んだ表になります。自信のない字は黄色で残し、最後は人が写真と見比べて確かめます。</p>
+    <div class="cta">
+      <a class="btn" href="#ask"><span class="nb">うちの表で</span><span class="nb">できるか聞く</span></a>
+      <a href="#ways">まず自分でやる方法を見る</a>
+    </div>
+
+    <div class="demo" id="demo">
+      <div class="paper"><img src="/tegaki/nippo.webp" width="900" height="1251" alt="手書き風の文字で作った架空の作業日報。現場名、作業内容、人数、氏名と残業時間が入っている"><span class="scan"></span></div>
+      <div>
+        <div class="sheet" id="sheet">
+          <div class="name">出力のイメージ</div>
+          <div class="x"><table>
+            <thead><tr><th>現場名</th><th>日付</th><th>作業内容</th><th>人数</th><th>作業時間</th></tr></thead>
+            <tbody>
+              <tr><td>第一架空橋梁工事</td><td>2026/1/6</td><td>型枠組立</td><td class="n">3</td><td class="n">8</td></tr>
+              <tr><td>第一架空橋梁工事</td><td>2026/1/6</td><td>鉄筋組立</td><td class="n">2</td><td class="n">8</td></tr>
+              <tr><td>第一架空橋梁工事</td><td>2026/1/6</td><td>片付け</td><td class="n">1</td><td class="n">4</td></tr>
+            </tbody>
+            <thead><tr><th>現場名</th><th>日付</th><th>氏名</th><th colspan="2">残業（時間）</th></tr></thead>
+            <tbody>
+              <tr><td>第一架空橋梁工事</td><td>2026/1/6</td><td>甲野太郎</td><td class="n" colspan="2">1.5</td></tr>
+              <tr><td>第一架空橋梁工事</td><td>2026/1/6</td><td>乙野次郎</td><td class="n" colspan="2">1.5</td></tr>
+              <tr><td>第一架空橋梁工事</td><td>2026/1/6</td><td>戊野五郎</td><td class="n" colspan="2">2</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <p class="cap">日報は、手書き風の文字で作った架空の見本です。表はその読み取り結果の抜粋。本物の手書きは、これより読み違いが増えます。<a href="#real">実物で試した結果</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="band">
+  <div class="wrap">
+    <h2 class="rv"><span class="nb">エクセルの標準機能で</span><span class="nb">うまくいかないのは、</span><br><span class="nb">日本語が対象外だから。</span></h2>
+    <p class="lead rv">エクセルには、写真を表に変える「画像からのデータ」という機能があります。ただ、マイクロソフトの案内にある対応文字は英語やフランス語など21の言語。日本語は入っていません。操作が悪いわけではないので、別の方法に切り替えるのが近道です。</p>
+    <p class="src">出典：<a href="https://support.microsoft.com/ja-JP/Excel/insert-data-from-picture" target="_blank" rel="noopener">Microsoft サポート「画像からのデータ」</a>（2026年12月30日に確認）</p>
+  </div>
+</section>
+
+<section id="ways">
+  <div class="wrap">
+    <h2 class="rv"><span class="nb">変換の方法は3つ。</span><span class="nb">枚数で選ぶ。</span></h2>
+    <div class="ways">
+      <div class="way rv"><div class="when">1〜2枚だけ</div><div><h3>そのまま手で打つ</h3><p>読み取りの直しにかかる時間を考えると、これが一番早いことも多いです。</p></div></div>
+      <div class="way rv"><div class="when">数枚〜十数枚</div><div><h3>写真を読めるAIに渡す</h3><p>ChatGPT や Claude などに写真を添えて、下の文章を貼り付けます。出てきた表はエクセルへコピー。数字は必ず紙と見比べてください。氏名や取引先が写る紙は、社内の決まりを確かめてから。</p></div></div>
+      <div class="way rv"><div class="when">毎週・毎月たまる</div><div><h3>写真から表になる仕組みを作る</h3><p>帳票の項目を最初に決めておき、撮った写真をまとめて読み取ります。合計の確認や月の集計まで自動に。<a href="#system">実際の画面を見る</a></p></div></div>
+    </div>
+    <div class="prompt rv">
+      <h3 style="margin-bottom:12px">AIに貼り付ける文章</h3>
+<pre id="p">添付した写真の手書きの表を、エクセルに貼れる表にしてください。
+・列の見出しは、紙に書かれているとおりにする
+・読めない文字は推測せず「要確認」と書く
+・空欄は空欄のまま残す
+・合計の欄があれば、明細を足した数と合うかを確かめ、合わない所を教える
+・最後に、自信のない所を一覧にする</pre>
+      <button class="btn" type="button" id="copy">文章をコピーする</button>
+      <span class="hint" id="copied" role="status"></span>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="system">
+  <div class="wrap">
+    <h2 class="rv"><span class="nb">毎月たまる紙は、</span><span class="nb">撮って、</span><span class="nb">確かめるだけに。</span></h2>
+    <div class="two">
+      <div class="rv"><div class="frame"><video src="/videos/5-handwritten-form-ocr.mp4" poster="/tegaki/kakunin.webp" controls muted playsinline preload="none" aria-label="手書きの日報の写真を読み取り、確認してエクセルに出すまでの画面"></video></div><p class="cap">試作の画面です。手書き風の文字で作った架空の日報を使い、読み取り結果は記録の再生です。実際の読み取りは1枚に数秒〜40秒ほどかかります。</p></div>
+      <ol class="flow rv">
+        <li><h3>まとめて撮る</h3><p>スマホの写真を、まとめて取り込みます。</p></li>
+        <li><h3>項目ごとに読み取る</h3><p>現場名、日付、人数など、紙の欄に合わせて表へ。明細の足し算が「計」と合わなければ知らせます。</p></li>
+        <li><h3>写真と並べて確かめる</h3><p>自信のない所は空欄にして、合計の合わない所と一緒に<span class="mark">黄色</span>で知らせます。人が見て直したら確定です。</p></li>
+        <li><h3>エクセルに出す</h3><p>一覧、作業の明細、氏名、月の集計を、シートに分けて1つのファイルへ。</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="real">
+  <div class="wrap">
+    <h2 class="rv"><span class="nb">手書きは、</span><span class="nb">100％は読めません。</span></h2>
+    <p class="lead rv">だから、読み違いに気づける作りにしています。実物で試した結果も、そのままお見せします。</p>
+    <div class="two">
+      <div class="rv">
+        <img src="/tegaki/denpyo.webp" width="900" height="852" loading="lazy" alt="飲食店の注文伝票。品名は印刷、数量と金額は手書き" style="border-radius:10px">
+        <p class="cap">試した伝票の1枚。写真：Mark Yang「<a href="https://commons.wikimedia.org/wiki/File:%E4%BC%9D%E7%A5%A8_(10648255806).jpg" target="_blank" rel="noopener">伝票</a>」（<a href="https://creativecommons.org/licenses/by-sa/2.0/deed.ja" target="_blank" rel="noopener">CC BY-SA 2.0</a>）一部を切り取り・縮小</p>
+      </div>
+      <dl class="facts rv" style="margin-top:0">
+        <div><dt>試した紙</dt><dd>飲食店で実際に使われた手書きの伝票3枚を、各3回（のべ90項目）</dd></div>
+        <div><dt>正しく読めた項目</dt><dd>90項目のうち68（約76％）</dd></div>
+        <div><dt>印を付けずに外した項目</dt><dd>90項目のうち10。だから最後は、必ず人が写真と見比べます</dd></div>
+      </dl>
+    </div>
+    <p class="lead rv">紙の様式によっては、これより低い結果も出ています。崩し字や薄い鉛筆、濡れた紙はまだ試していません。だから作る前に、お使いの紙で読めるかを確かめます。</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2 class="rv">よくある質問</h2>
+    <details><summary>費用はどのくらいですか？</summary><p>仕組みを作る場合は10万円〜（税込）が目安です。紙の種類と枚数、集計の内容をうかがい、作る前に金額を確定します。AIの利用料などが別にかかる場合は、見積もりに月額の目安を書きます。</p></details>
+    <details><summary>数枚だけの変換も頼めますか？</summary><p>数枚なら、このページの「AIに貼り付ける文章」をお試しください。費用をかけずに済みます。</p></details>
+    <details><summary>写真はどこへ送られますか？</summary><p>読み取りには外部のAIサービスを使います。写真をお預かりする前に、使うサービスの名前と送り先をお伝えし、ご了承をいただいてから進めます。社外に出せない紙の場合は、ご相談の時にお知らせください。</p></details>
+    <details><summary>思ったように動かなかったら？</summary><p>約束した仕様どおりに動かない場合は、納品完了日から14日以内にお知らせください。最大2回まで修正し、それでも直らなければ全額を返金します。くわしい条件は<a href="/business.html">お取引条件</a>に載せています。</p></details>
+  </div>
+</section>
+
+<section id="ask">
+  <div class="wrap center">
+    <h2 class="rv"><span class="nb">その紙、エクセルに</span><span class="nb">できそうか</span><span class="nb">お答えします。</span></h2>
+    <p class="lead rv">どんな紙が、月に何枚くらいあるかだけで大丈夫です。写真は、こちらからの返信のあとにお預かりします。</p>
+  </div>
+  <div class="wrap">
+    <form id="form" novalidate>
+      <label for="f-msg">どんな紙を、月に何枚くらい？ <i>必須</i></label>
+      <textarea id="f-msg" name="message" rows="3" required placeholder="例：現場の作業日報。月に60枚くらい。今は事務の人が打ち込んでいる"></textarea>
+      <label for="f-name">お名前 <i>必須</i></label>
+      <input id="f-name" name="name" type="text" required autocomplete="name">
+      <label for="f-company">会社名・屋号</label>
+      <input id="f-company" name="company" type="text" autocomplete="organization">
+      <label for="f-email">メールアドレス <i>必須</i></label>
+      <input id="f-email" name="email" type="email" required autocomplete="email">
+      <div class="row">
+        <div><label for="f-rev">年商 <i>必須</i></label><select id="f-rev" name="revenue" required><option value="">選ぶ</option><option value="1億未満">1億円未満</option><option value="1〜10億">1億〜10億円</option><option value="10億超">10億円超</option></select></div>
+        <div><label for="f-staff">従業員数 <i>必須</i></label><select id="f-staff" name="staff" required><option value="">選ぶ</option><option value="〜5人">〜5人</option><option value="6〜50人">6〜50人</option><option value="51人〜">51人〜</option></select></div>
+        <div><label for="f-budget">初回の予算 <i>必須</i></label><select id="f-budget" name="firstBudget" required><option value="">選ぶ</option><option value="10万未満">10万円未満</option><option value="10〜30万">10万〜30万円</option><option value="30万超">30万円超</option></select></div>
+      </div>
+      <button class="btn" type="submit"><span class="nb">できるかどうかと</span><span class="nb">費用の目安を聞く</span></button>
+      <p class="hint">法人・個人事業主の方が対象です。2営業日以内にメールで返信します。営業電話はしません。</p>
+      <div class="msg bad" id="inv" role="alert" hidden>「必須」の欄をご確認ください。</div>
+      <div class="msg" id="ok" role="status" hidden>ありがとうございます。2営業日以内にメールで返信します。</div>
+      <div class="msg bad" id="ng" role="alert" hidden>送信できませんでした。お手数ですが <a href="/premium.html#contact">お問い合わせフォーム</a> からお願いします。</div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><a href="/">できることカタログ</a><a href="/business.html">お取引条件</a><a href="/privacy.html">プライバシーポリシー</a></p>
+    <p>© 2026 AI Flow Works</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var ev = function(n, p){ if(window.gtag) gtag('event', n, p || {}); };
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var canWatch = 'IntersectionObserver' in window;
+
+  // 写真を読む線 → 表の行が1行ずつ入る（動きを減らす設定では最初から全部見せる）
+  if(!reduce && canWatch){
+    var sheet = $('sheet'); sheet.classList.add('wait');
+    var d = new IntersectionObserver(function(es){
+      if(!es[0].isIntersecting) return;
+      d.disconnect(); $('demo').classList.add('play');
+      sheet.querySelectorAll('tbody tr').forEach(function(tr, i){ setTimeout(function(){ tr.classList.add('in'); }, 500 + i*330); });
+    }, {threshold:.15});
+    d.observe(sheet);
+    var io = new IntersectionObserver(function(es){ es.forEach(function(x){ if(x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target); } }); }, {rootMargin:'0px 0px -6% 0px'});
+    document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.rv').forEach(function(el){ el.classList.add('in'); });
+  }
+
+  $('copy').addEventListener('click', function(){
+    var done = function(){ $('copied').textContent = 'コピーしました'; ev('prompt_copy', {page:'tegaki_excel'}); };
+    var fail = function(){
+      var r = document.createRange(); r.selectNodeContents($('p'));
+      var s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      $('copied').textContent = '文章を選びました。そのままコピーしてください';
+    };
+    if(navigator.clipboard) navigator.clipboard.writeText($('p').textContent).then(done, fail); else fail();
+  });
+
+  // 受け口・本文の形はトップページのフォームと同じ（取込み側 inbound_lead_ingest が読む）
+  var GAS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyN_zdve66TxQl8R6g4wj2vm2fBobxoHEV_C2CQ1S176xlmCtPI7LdUbbNT2fO_olN1/exec';
+  $('form').addEventListener('submit', function(e){
+    e.preventDefault();
+    var f = e.target, v = function(n){ return f.elements[n].value.trim(); };
+    $('ok').hidden = $('ng').hidden = $('inv').hidden = true;
+    if(!v('message') || !v('name') || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email')) || !v('revenue') || !v('staff') || !v('firstBudget')){ $('inv').hidden = false; return; }
+    var gate = '【年商】'+v('revenue')+'\n【従業員数】'+v('staff')+'\n【初回の予算】'+v('firstBudget');
+    var src = window.AFW_SRC ? AFW_SRC('tegaki_excel') : '流入：'+(document.referrer||'直接')+' '+(location.search||'');
+    var body = {name:v('name'), company:v('company'), email:v('email'), message:'【できることカタログ 手書きの表ページ】\n'+gate+'\n'+v('message')+'\n'+src, budget:''};
+    var btn = f.querySelector('button[type=submit]'); btn.disabled = true;
+    fetch(GAS_ENDPOINT, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(body)})
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        if(!j || j.status !== 'ok') throw new Error('send failed');
+        $('ok').hidden = false; f.reset(); ev('generate_lead', {form_id:'tegaki_excel', page:'tegaki_excel'});
+      })
+      .catch(function(){ $('ng').hidden = false; })
+      .finally(function(){ btn.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>
