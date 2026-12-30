@@ -53,6 +53,17 @@ for f in ("index.html", "premium.html"):
     s = open(os.path.join(ROOT, f), encoding="utf-8").read()
     if 'class="afw-tabs"' not in s or 'aria-current="page"' not in s:
         red.append(f"{f}: 切替タブが無い")
+# 送信失敗（id="ng"）の案内先が同じ受け口のページだと、受け口が落ちた時に案内先でも送れない
+GAS = re.compile(r"script\.google\.com/macros/s/([\w-]+)")
+KNOWN_NG = {"index.html"}  # 2026-12-30 以前からの作り。直したらここから外す
+for f in pages:
+    s = open(os.path.join(ROOT, f), encoding="utf-8").read()
+    ng = re.search(r'id="ng"[^>]*>(.*?)</div>', s, re.S)
+    for ref in re.findall(r'href="/?([\w-]+\.html)', ng.group(1)) if ng else []:
+        p = os.path.join(ROOT, ref)
+        if os.path.exists(p) and set(GAS.findall(s)) & set(GAS.findall(open(p, encoding="utf-8").read())):
+            msg = f"{f}: 送信失敗の案内先 {ref} が同じ受け口"
+            print("🟡 既知", msg) if f in KNOWN_NG else red.append(msg)
 # assets.json が参照する thumbs/videos の実在
 import json
 data = json.load(open(os.path.join(ROOT, "assets.json"), encoding="utf-8"))
