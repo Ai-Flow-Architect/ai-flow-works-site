@@ -25,7 +25,6 @@ var T = {key:key, tel:tel, mail:mail, group:group, body:body};
 if(typeof module !== 'undefined'){ module.exports = T; return; }
 document.addEventListener('DOMContentLoaded', function(){
   var $ = A.$;
-  $('list').value = ['(株)甲野商事,03-0000-1234,kono@example.com','株式会社 甲野商事,０３（００００）１２３４,','乙野工業㈱,06-0000-2222,otsuno@example.com','乙野工業株式会社,,OTSUNO@example.com','丙野建設,052-000-3333,heino@example.com','丙野建設 名古屋支店,052-000-3333,heino-nagoya@example.com','丁野食品有限会社,011-000-4444,teino@example.com'].join('\n');
   function run(){
     var rows = body(A.rows($('list').value)), g = group(rows), dup = g.reduce(function(n, x){ return n + x.rows.length; }, 0);
     $('out').innerHTML = '<div class="say">' + rows.length + '行のうち、同じ相手かもしれない行が <b>' + dup + '行（' + g.length + '組）</b>。行は1つも消していません。</div>' +

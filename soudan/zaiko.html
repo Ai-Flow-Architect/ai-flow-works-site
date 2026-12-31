@@ -82,7 +82,7 @@ document.addEventListener('DOMContentLoaded', function(){
     $('ok').hidden = $('ng').hidden = $('inv').hidden = true;
     if(!v('message') || !v('name') || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email')) || !v('revenue') || !v('staff') || !v('firstBudget')){ $('inv').hidden = false; return; }
     var src = window.AFW_SRC ? AFW_SRC('soudan_zaiko') : '流入：'+(document.referrer||'直接')+' '+(location.search||'');
-    var body = {name:v('name'), company:v('company'), email:v('email'), message:'── 相談ページ：注文の転記・在庫のズレ ──\n【年商】'+v('revenue')+'\n【従業員数】'+v('staff')+'\n【初回の予算】'+v('firstBudget')+'\n'+v('message')+'\n'+src, budget:''};
+    var body = {name:v('name'), company:v('company'), email:v('email'), message:'── 相談ページ：注文の転記・在庫のズレ ──\n【年商】'+v('revenue')+'\n【従業員数】'+v('staff')+'\n【初回の予算】'+v('firstBudget')+'\n'+v('message').replace(/^困っていること：\s*\n\s*/, '')+'\n'+src, budget:''};
     var btn = f.querySelector('button[type=submit]'); btn.disabled = true;
     fetch('https://script.google.com/macros/s/AKfycbyN_zdve66TxQl8R6g4wj2vm2fBobxoHEV_C2CQ1S176xlmCtPI7LdUbbNT2fO_olN1/exec', {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(body)})
       .then(function(r){ return r.json(); })

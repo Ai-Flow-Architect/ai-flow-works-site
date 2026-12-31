@@ -53,5 +53,5 @@ else document.addEventListener('DOMContentLoaded', function(){
     els.forEach(function(e){ io.observe(e); });
   }
   var used = false, tool = document.querySelector('.tool');
-  if(tool) tool.addEventListener('click', function(e){ if(!used && e.target.closest('button')){ used = true; AFW.ev('tool_use', {page: document.body.dataset.page}); } });
+  if(tool) tool.addEventListener('click', function(e){ if(!used && e.isTrusted && e.target.closest('button')){ used = true; AFW.ev('tool_use', {page: document.body.dataset.page}); } });
 });

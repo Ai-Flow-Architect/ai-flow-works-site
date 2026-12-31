@@ -38,7 +38,13 @@
 <div class="hero"><div class="wrap"><h1><span class="nb">同じお客様が、</span><span class="nb">名簿に</span><span class="nb">3人いる。</span></h1><p class="sub">(株)と株式会社、全角の電話番号、部署違い。人が見れば同じ相手でも、エクセルの「重複の削除」では別人のままです。名簿を貼って、試してみてください。</p>
 <div class="cta"><a class="btn" href="#ask"><span class="nb">うちの場合を</span><span class="nb">聞いてみる</span></a><a href="#tool">まず触ってみる</a></div>
 <div class="tool" id="tool"><h2>重複の候補さがし</h2><p class="how">「名前, 電話, メール」の順で、1行に1件。エクセルの3列をそのまま貼れます。</p>
-<label for="list">名簿（下は架空の見本）</label><textarea id="list" rows="8" spellcheck="false"></textarea>
+<label for="list">名簿（下は架空の見本）</label><textarea id="list" rows="8" spellcheck="false">(株)甲野商事,03-0000-1234,kono@example.com
+株式会社 甲野商事,０３（００００）１２３４,
+乙野工業㈱,06-0000-2222,otsuno@example.com
+乙野工業株式会社,,OTSUNO@example.com
+丙野建設,052-000-3333,heino@example.com
+丙野建設 名古屋支店,052-000-3333,heino-nagoya@example.com
+丁野食品有限会社,011-000-4444,teino@example.com</textarea>
 <div class="bar"><button type="button" class="btn" id="run">重複の候補を出す</button></div><div class="out" id="out" aria-live="polite"></div>
 <p class="local">入力した内容は、この画面の中だけで計算します。どこにも送りません。</p></div></div></div>
 <section class="band"><div class="wrap"><h2 class="rv"><span class="nb">消す前に、</span><span class="nb">決めることが3つ。</span></h2><div class="ways"><div class="way rv"><div class="when">何が同じなら同じ相手か</div><div><h3>電話だけでは決めない</h3><p>代表電話が同じ支店どうしは、別のお客様かもしれません。「電話とメールの両方」のように、線を先に決めます。</p></div></div><div class="way rv"><div class="when">どちらを残すか</div><div><h3>新しいほうが正しいとは限らない</h3><p>最後に取引のあった行、項目の埋まっている行。残す決まりを1つにしておくと、判断がぶれません。</p></div></div><div class="way rv"><div class="when">次に増やさない入口</div><div><h3>入力の時に気づけるように</h3><p>整理しても、入力のしかたが同じなら半年で戻ります。登録の時に「似た相手がいます」と出す所まで作ると、続きます。</p></div></div></div></div></section>
@@ -81,7 +87,7 @@ document.addEventListener('DOMContentLoaded', function(){
     $('ok').hidden = $('ng').hidden = $('inv').hidden = true;
     if(!v('message') || !v('name') || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email')) || !v('revenue') || !v('staff') || !v('firstBudget')){ $('inv').hidden = false; return; }
     var src = window.AFW_SRC ? AFW_SRC('soudan_meibo') : '流入：'+(document.referrer||'直接')+' '+(location.search||'');
-    var body = {name:v('name'), company:v('company'), email:v('email'), message:'── 相談ページ：顧客名簿の重複・表記ゆれ ──\n【年商】'+v('revenue')+'\n【従業員数】'+v('staff')+'\n【初回の予算】'+v('firstBudget')+'\n'+v('message')+'\n'+src, budget:''};
+    var body = {name:v('name'), company:v('company'), email:v('email'), message:'── 相談ページ：顧客名簿の重複・表記ゆれ ──\n【年商】'+v('revenue')+'\n【従業員数】'+v('staff')+'\n【初回の予算】'+v('firstBudget')+'\n'+v('message').replace(/^困っていること：\s*\n\s*/, '')+'\n'+src, budget:''};
     var btn = f.querySelector('button[type=submit]'); btn.disabled = true;
     fetch('https://script.google.com/macros/s/AKfycbyN_zdve66TxQl8R6g4wj2vm2fBobxoHEV_C2CQ1S176xlmCtPI7LdUbbNT2fO_olN1/exec', {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(body)})
       .then(function(r){ return r.json(); })
