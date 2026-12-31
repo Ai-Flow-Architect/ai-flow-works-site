@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light only">
+<title>電話とLINEとWebの予約が重なる｜予約を1つの表で受ける方法</title>
+<meta name="description" content="電話、LINE、Webの予約を別々に控えていて重なる。その場で試せる予約表で、同じ枠に2人が申し込んだ時の動きを確かめられます。市販サービスで足りる場合と、作る場合の分かれ目も。">
+<meta property="og:title" content="予約が重なるのは、控える場所が分かれているから。">
+<meta property="og:description" content="電話、LINE、Webの予約を別々に控えていて重なる。その場で試せる予約表で、同じ枠に2人が申し込んだ時の動きを確かめられます。市販サービスで足りる場合と、作る場合の分かれ目も。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ai-flow-works.com/soudan/yoyaku.html">
+<meta property="og:image" content="https://ai-flow-works.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai-flow-works.com/soudan/yoyaku.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "予約が重なるのは、控える場所が分かれているから。", "description": "電話、LINE、Webの予約を別々に控えていて重なる。その場で試せる予約表で、同じ枠に2人が申し込んだ時の動きを確かめられます。市販サービスで足りる場合と、作る場合の分かれ目も。", "inLanguage": "ja", "url": "https://ai-flow-works.com/soudan/yoyaku.html", "publisher": {"@type": "Organization", "name": "AI Flow Works", "url": "https://ai-flow-works.com/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet"></noscript>
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/soudan/soudan.css">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EDE4GD3W09"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-EDE4GD3W09');
+</script>
+<script src="/src.js" defer></script>
+<script src="/soudan/common.js" defer></script>
+<script src="/soudan/yoyaku.js" defer></script>
+</head>
+<body data-page="soudan_yoyaku">
+<header><div class="wrap"><a class="logo" href="/"><img src="/logo-mark.png" alt="" width="28" height="28">AI Flow Works</a><a class="btn" href="#ask">相談する</a></div></header>
+<main>
+<div class="hero"><div class="wrap"><h1><span class="nb">予約が重なるのは、</span><span class="nb">控える場所が</span><span class="nb">分かれているから。</span></h1><p class="sub">電話はノート、LINEはスマホ、Webは管理画面。別々に控えている限り、気をつけていても重なることがあります。1つの表で受けるとどうなるか、下で試してみてください。</p>
+<div class="cta"><a class="btn" href="#ask"><span class="nb">うちの場合を</span><span class="nb">聞いてみる</span></a><a href="#tool">まず触ってみる</a></div>
+<div class="tool" id="tool"><h2>試せる予約表（架空の1日）</h2><p class="how">長さと予約の入り口を選んで、空いている枠を押します。重なる入れ方をすると、断って近い空きを返します。</p>
+<div class="grid2"><div>
+<div class="pair" style="margin-top:0"><div><label for="len">長さ</label><select id="len"><option value="30">30分</option><option value="60" selected>60分</option><option value="90">90分</option></select></div>
+<div><label for="by">予約の入り口</label><select id="by"><option>電話</option><option>Web</option><option>LINE</option></select></div></div>
+<div class="bar"><button type="button" class="btn" id="both">2人が同時に申し込む</button><button type="button" class="btn ghost" id="reset">最初に戻す</button></div>
+<div class="say" id="say" role="status"></div></div>
+<div class="sheet"><div class="x"><table id="board"></table></div></div></div>
+<p class="local">見本です。実際の予約は入りません。</p></div></div></div>
+<section class="band"><div class="wrap"><h2 class="rv"><span class="nb">先に、市販の予約サービスを</span><span class="nb">見てください。</span></h2><div class="ways"><div class="way rv"><div class="when">1人・1店舗で受ける</div><div><h3>予約サービスで足りることが多い</h3><p>席や担当が1つで、決まった長さの予約だけなら、月額の予約サービスのほうが早くて安く済みます。まずは無料で試せるものから。</p></div></div><div class="way rv"><div class="when">電話が多い</div><div><h3>入口を分けず、控えだけ1つに</h3><p>電話をやめる必要はありません。電話を受けた人が、その場で同じ予約表に入れる。これだけでも重なりは大きく防ぎやすくなります。</p></div></div><div class="way rv"><div class="when">担当・部屋・機材が絡む</div><div><h3>作ることを考える段階</h3><p>「この施術は甲野だけ」「機材は1台」「準備に15分」のような条件が重なると、市販の設定では表しきれないことがあります。</p></div></div></div></div></section>
+<section><div class="wrap"><div class="two" style="margin-top:0"><div class="rv"><h2><span class="nb">仕組みにすると、</span><span class="nb">こう動きます。</span></h2><p class="lead">お客様が空き枠を選び、お店側の一覧に入るまでの画面です。画面の作りや項目は、今の仕事のやり方に合わせて決めます。</p></div>
+<div class="rv"><div class="frame"><video src="/videos/3-reservation-system.mp4" poster="/soudan/poster/3-reservation-system.webp" width="1280" height="800" controls muted playsinline preload="none" aria-label="お客様が空き枠を選び、お店側の一覧に入るまでの画面"></video></div><p class="cap">手元で動かした試作の録画です。データはすべて架空です。</p></div></div></div></section>
+<section class="band"><div class="wrap"><h2 class="rv">できる事と、できない事</h2><div class="can"><div class="rv"><h3>できる事</h3><ul><li>電話・Web・LINEの予約を同じ予約表で受ける</li><li>担当、部屋、機材、準備時間まで含めて空きを出す</li><li>前日のお知らせを自動で送り、送った記録を残す</li><li>キャンセルされた枠を、すぐ空きに戻す</li></ul></div><div class="rv"><h3>できない事・お受けしない事</h3><ul><li>大手の予約サイトとの自動連携は、相手側が接続を認めている場合だけです</li><li>電話の聞き取りを完全に無人にすること。聞き違いが残るため、人の確認を挟みます</li></ul></div></div></div></section>
+<section class="band"><div class="wrap"><h2 class="rv"><span class="nb">架空のデータで、</span><span class="nb">測ってみました。</span></h2><p class="lead rv">予約の申し込みを続けて流し、受けるべき物を受け、断るべき物を断ったかを数えた結果です。</p><dl class="facts proof rv"><div><dt>ふつうの申し込み（300件）</dt><dd>300件とも正しく受付</dd></div><div><dt>満席・12人同時・2度押し・書き間違い（454件）</dt><dd>直す前は392件、直した後は454件とも正しい。うち162件は断った</dd></div><div><dt>仕組みを知らない別のAIが作った申し込み（324件）</dt><dd>最初の1回は323件、直した後は324件とも正しい。うち96件は断った</dd></div><div><dt>定員を超えた枠</dt><dd>3回とも、84枠のうち0</dd></div><div><dt>受付とキャンセルのお知らせ（806通）</dt><dd>宛先・名前・日時が、すべて予約と一致</dd></div></dl><p class="src">2026年12月31日に、すべて架空のデータで測定。上の道具ではなく、別に作った仕組みのほうの測定です。お知らせは送らず、保存した文面で確かめました。実際に届くかは測っていません。別のAIが作った組では、断る理由が出た事だけを見ていて、理由の文章が正しいかまでは見ていません。</p></div></section>
+<section><div class="wrap"><h2 class="rv">進め方と料金</h2><p class="price rv">10万円〜<small style="font-size:.5em">（税込）が目安</small></p>
+<p class="lead rv">内容をうかがい、作る前に金額を確定します。外部サービスの利用料などが別にかかる場合は、どちらが負担するかと月額の目安を見積もりに書きます。</p>
+<ol class="flow rv" style="margin-top:36px;max-width:760px">
+<li><h3>状況をうかがう</h3><p>予約の入り口と1日の件数、担当や部屋の条件をうかがいます。2営業日以内に、できるかどうかと費用の目安をメールでお返しします。</p></li>
+<li><h3>範囲と金額を決める</h3><p>作るもの、作らないものを書面にします。お見積書の金額が確定金額です。話しながら決めたい方には、30分のオンライン相談（1,000円・税込、ご発注時に差し引き）もあります。</p></li>
+<li><h3>作って、お手元のデータで確かめる</h3><p>期間の目安は、10万〜20万円の内容で1〜2週間です。</p></li>
+<li><h3>納品のあと</h3><p>約束した仕様どおりに動かない場合は、納品完了日から14日以内にお知らせください。最大2回まで修正し、それでも直らなければ全額を返金します。くわしい条件は<a href="/business.html">お取引条件</a>に載せています。</p></li>
+</ol></div></section>
+<section class="band"><div class="wrap"><h2 class="rv">よくある質問</h2><details><summary>今の予約サービスは残せますか？</summary><p>残せる場合があります。相手のサービスに予約の書き出しや接続の仕組みがあるかで決まるので、サービス名をお知らせください。</p></details><details><summary>お客様にアプリを入れてもらう必要は？</summary><p>ありません。WebのページかLINEから申し込める形で作ります。</p></details></div></section>
+<section id="ask"><div class="wrap center"><h2 class="rv"><span class="nb">できるかどうかと、</span><span class="nb">費用の目安を</span><span class="nb">お答えします。</span></h2>
+<p class="lead rv">わかる範囲だけで大丈夫です。ファイルや写真は、こちらからの返信のあとにお預かりします。</p></div>
+<div class="wrap"><form id="form" novalidate>
+<label for="f-msg">今の予約の受け方と、困っていることは？ <i>必須</i></label><textarea id="f-msg" name="message" rows="4" required placeholder="例：整体院。電話とLINEで月120件くらい。担当は3人。週に1回は重なる"></textarea>
+<label for="f-name">お名前 <i>必須</i></label><input id="f-name" name="name" type="text" required autocomplete="name">
+<label for="f-company">会社名・屋号</label><input id="f-company" name="company" type="text" autocomplete="organization">
+<label for="f-email">メールアドレス <i>必須</i></label><input id="f-email" name="email" type="email" required autocomplete="email">
+<div class="row"><div><label for="f-revenue">年商 <i>必須</i></label><select id="f-revenue" name="revenue" required><option value="">選ぶ</option><option value="1億未満">1億円未満</option><option value="1〜10億">1億〜10億円</option><option value="10億超">10億円超</option></select></div><div><label for="f-staff">従業員数 <i>必須</i></label><select id="f-staff" name="staff" required><option value="">選ぶ</option><option value="〜5人">〜5人</option><option value="6〜50人">6〜50人</option><option value="51人〜">51人〜</option></select></div><div><label for="f-firstBudget">初回の予算 <i>必須</i></label><select id="f-firstBudget" name="firstBudget" required><option value="">選ぶ</option><option value="10万未満">10万円未満</option><option value="10〜30万">10万〜30万円</option><option value="30万超">30万円超</option></select></div></div>
+<button class="btn" type="submit"><span class="nb">できるかどうかと</span><span class="nb">費用の目安を聞く</span></button>
+<p class="hint">法人・個人事業主の方が対象です。2営業日以内にメールで返信します。営業電話はしません。</p>
+<div class="msg bad" id="inv" role="alert" hidden>「必須」の欄と、メールアドレスの形をご確認ください。</div>
+<div class="msg" id="ok" role="status" hidden>ありがとうございます。2営業日以内にメールで返信します。</div>
+<div class="msg bad" id="ng" role="alert" hidden>送信できませんでした。お手数ですが <a href="https://lin.ee/6oiBlzj" target="_blank" rel="noopener">公式LINE</a> からお願いします。</div>
+</form></div></section>
+<section class="band" style="padding:48px 0"><div class="wrap"><h3>ほかのお悩み</h3><ul class="list" style="margin-top:16px"><li><a href="/soudan/zaiko.html"><b>注文の転記・在庫のズレ</b><span>同じ注文を、2つのやり方に流す</span><i>触ってみる</i></a></li><li><a href="/soudan/macro.html"><b>作った人がいないマクロ</b><span>マクロの点検</span><i>触ってみる</i></a></li><li><a href="/soudan/meibo.html"><b>顧客名簿の重複・表記ゆれ</b><span>重複の候補さがし</span><i>触ってみる</i></a></li></ul></div></section>
+</main>
+<footer><div class="wrap"><p><a href="/soudan/">お悩みの一覧</a><a href="/">できることカタログ</a><a href="/business.html">お取引条件</a><a href="/privacy.html">プライバシーポリシー</a></p><p>© 2026 AI Flow Works</p></div></footer>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  var $ = AFW.$;
+  $('form').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var f = ev.target, v = function(n){ return f.elements[n].value.trim(); };
+    $('ok').hidden = $('ng').hidden = $('inv').hidden = true;
+    if(!v('message') || !v('name') || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email')) || !v('revenue') || !v('staff') || !v('firstBudget')){ $('inv').hidden = false; return; }
+    var src = window.AFW_SRC ? AFW_SRC('soudan_yoyaku') : '流入：'+(document.referrer||'直接')+' '+(location.search||'');
+    var body = {name:v('name'), company:v('company'), email:v('email'), message:'── 相談ページ：予約の重なり・受け漏れ ──\n【年商】'+v('revenue')+'\n【従業員数】'+v('staff')+'\n【初回の予算】'+v('firstBudget')+'\n'+v('message')+'\n'+src, budget:''};
+    var btn = f.querySelector('button[type=submit]'); btn.disabled = true;
+    fetch('https://script.google.com/macros/s/AKfycbyN_zdve66TxQl8R6g4wj2vm2fBobxoHEV_C2CQ1S176xlmCtPI7LdUbbNT2fO_olN1/exec', {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(body)})
+      .then(function(r){ return r.json(); })
+      .then(function(j){ if(!j || j.status !== 'ok') throw new Error('send failed'); $('ok').hidden = false; f.reset(); AFW.ev('generate_lead', {form_id:'soudan_yoyaku', page:'soudan_yoyaku'}); })
+      .catch(function(){ $('ng').hidden = false; })
+      .finally(function(){ btn.disabled = false; });
+  });
+});
+</script>
+</body>
+</html>

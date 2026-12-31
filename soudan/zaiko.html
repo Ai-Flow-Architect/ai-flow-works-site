@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light only">
+<title>ネットショップと電話注文の在庫が合わない｜売り越しを防ぐ考え方</title>
+<meta name="description" content="自社サイト、モール、電話の注文で在庫がずれる。同じ12件の注文を「手で合わせる」「つながっている」の2通りに流して、売り越しがどう変わるかをその場で比べられます。">
+<meta property="og:title" content="在庫が合わないのは、数え間違いだけではありません。">
+<meta property="og:description" content="自社サイト、モール、電話の注文で在庫がずれる。同じ12件の注文を「手で合わせる」「つながっている」の2通りに流して、売り越しがどう変わるかをその場で比べられます。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ai-flow-works.com/soudan/zaiko.html">
+<meta property="og:image" content="https://ai-flow-works.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai-flow-works.com/soudan/zaiko.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "在庫が合わないのは、数え間違いだけではありません。", "description": "自社サイト、モール、電話の注文で在庫がずれる。同じ12件の注文を「手で合わせる」「つながっている」の2通りに流して、売り越しがどう変わるかをその場で比べられます。", "inLanguage": "ja", "url": "https://ai-flow-works.com/soudan/zaiko.html", "publisher": {"@type": "Organization", "name": "AI Flow Works", "url": "https://ai-flow-works.com/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet"></noscript>
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/soudan/soudan.css">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EDE4GD3W09"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-EDE4GD3W09');
+</script>
+<script src="/src.js" defer></script>
+<script src="/soudan/common.js" defer></script>
+<script src="/soudan/zaiko.js" defer></script>
+</head>
+<body data-page="soudan_zaiko">
+<header><div class="wrap"><a class="logo" href="/"><img src="/logo-mark.png" alt="" width="28" height="28">AI Flow Works</a><a class="btn" href="#ask">相談する</a></div></header>
+<main>
+<div class="hero"><div class="wrap"><h1><span class="nb">在庫が合わないのは、</span><span class="nb">数え間違いだけでは</span><span class="nb">ありません。</span></h1><p class="sub">1つの在庫を売り場ごとに別の数字で見せていると、数え直しても、またズレていきます。同じ注文を2つのやり方に流して、違いを見比べてください。</p>
+<div class="cta"><a class="btn" href="#ask"><span class="nb">うちの場合を</span><span class="nb">聞いてみる</span></a><a href="#tool">まず触ってみる</a></div>
+<div class="tool" id="tool"><h2>同じ注文を、2つのやり方に流す</h2><p class="how">最初の在庫を決めて、12件の注文を流します。1件ずつ押しても試せます。</p>
+<div class="bar" style="margin-top:0"><label for="stock" style="margin:0">最初の在庫</label><input id="stock" type="number" min="1" max="99" value="5" style="width:90px"><button type="button" class="btn" id="run">注文を12件流す</button><button type="button" class="btn ghost" id="reset">最初に戻す</button><span id="cnt" class="hint" style="margin:0"></span></div>
+<div class="bar"><button type="button" class="btn ghost" data-ch="0">自社サイトで1個</button><button type="button" class="btn ghost" data-ch="1">モールで1個</button><button type="button" class="btn ghost" data-ch="2">電話で1個</button><button type="button" class="btn ghost" id="fit">左の在庫を手で合わせる</button></div>
+<div class="grid2 out"><div id="left"></div><div id="right"></div></div>
+<p class="local">注文の並びを固定した見本です。実際の売り越しの件数は、注文の来方で変わります。右側は、数字がすぐに変わる前提です。反映に数分かかるつなぎ方では、その間の売り越しが残ることがあります。</p></div></div></div>
+<section class="band"><div class="wrap"><h2 class="rv"><span class="nb">つなぐ前に、</span><span class="nb">できることがあります。</span></h2><div class="ways"><div class="way rv"><div class="when">売り場が2つまで</div><div><h3>安全のための在庫を引いておく</h3><p>残り3個になったら、片方の売り場では売り切れにする。仕組みを作らなくても、売り越しは減らせます。</p></div></div><div class="way rv"><div class="when">カートの標準機能がある</div><div><h3>まず管理画面の連携設定を確認</h3><p>お使いのカートやモールに、在庫連動の機能や公式の連携アプリがあることも。あればそれが一番安全です。</p></div></div><div class="way rv"><div class="when">電話・FAXや取引先の注文書も混ざる</div><div><h3>作ることを考える段階</h3><p>取引先ごとに形の違う注文書や電話の注文は、標準の連携には乗りません。ここを1つの受注一覧にまとめる所が、作る意味の出る部分です。</p></div></div></div></div></section>
+<section><div class="wrap"><div class="two" style="margin-top:0"><div class="rv"><h2><span class="nb">仕組みにすると、</span><span class="nb">こう動きます。</span></h2><p class="lead">3つの売り場の注文を、同じ項目の1つの表にまとめる画面です。画面の作りや項目は、今の仕事のやり方に合わせて決めます。</p></div>
+<div class="rv"><div class="frame"><video src="/videos/2-ec-order-merge.mp4" poster="/soudan/poster/2-ec-order-merge.webp" width="1280" height="800" controls muted playsinline preload="none" aria-label="3つの売り場の注文を、同じ項目の1つの表にまとめる画面"></video></div><p class="cap">手元で動かした試作の録画です。データはすべて架空です。</p></div></div></div></section>
+<section class="band"><div class="wrap"><h2 class="rv">できる事と、できない事</h2><div class="can"><div class="rv"><h3>できる事</h3><ul><li>売り場ごとの注文を、1つの受注一覧にそろえる</li><li>商品コードの違いを、対応表でそろえる</li><li>在庫が減ったら知らせ、発注の目安を出す</li><li>出荷システムに取り込める形のCSV（エクセルで開ける一覧ファイル）を作る</li></ul></div><div class="rv"><h3>できない事・お受けしない事</h3><ul><li>外部からつなぐ仕組みを公開していないモールへの、画面の自動操作による在庫更新。規約に触れるおそれがあるため、お受けしていません</li><li>倉庫の数え間違いを直すこと。最初の棚卸しは人の手が要ります</li></ul></div></div></div></section>
+<section class="band"><div class="wrap"><h2 class="rv"><span class="nb">架空のデータで、</span><span class="nb">測ってみました。</span></h2><p class="lead rv">数日分の注文のファイルを順に流し、注文の行と、最後に残った在庫の数を、正解と突き合わせた結果です。怪しい注文は在庫から引かず、理由を付けて人へ回します。</p><dl class="facts proof rv"><div><dt>間違いの無い注文（8日分・851行）</dt><dd>851行とも自動で正しく処理。在庫は、倉庫と商品の組み合わせ41通りとも一致</dd></div><div><dt>間違いや抜けを混ぜた（8日分・903行）</dt><dd>682行を自動で正しく処理し、211行は人の確認へ（うち14行は要らない確認）。10行は数量の10倍の打ち間違いに気づけなかった。在庫は41通りのうち40が一致</dd></div><div><dt>仕組みを知らない別のAIが作った注文（6日分・492行）</dt><dd>439行を自動で正しく処理し、53行は人の確認へ（うち1行は要らない確認）。在庫は38通りとも一致（最初の1回は37）</dd></div></dl><p class="src">2026年12月31日に、すべて架空のデータで測定。上の道具ではなく、別に作った仕組みのほうの測定です。別のAIが作った注文は3組目です。直しながら進めた前の2組の最初の結果は、416行のうち394行が正しく在庫は34通りのうち16が一致、452行のうち413行が正しく在庫は57通りのうち22が一致、でした（正しく人の確認へ回した行を含む数え方。今回の組は同じ数え方で492行のうち491行）。お客様の実際の注文と、1日に数千行の量では測っていません。間違いや崩れを「混ぜた」組は、直す時に使った物と同じ種類の崩れです。</p></div></section>
+<section><div class="wrap"><h2 class="rv">進め方と料金</h2><p class="price rv">10万円〜<small style="font-size:.5em">（税込）が目安</small></p>
+<p class="lead rv">内容をうかがい、作る前に金額を確定します。外部サービスの利用料などが別にかかる場合は、どちらが負担するかと月額の目安を見積もりに書きます。</p>
+<ol class="flow rv" style="margin-top:36px;max-width:760px">
+<li><h3>状況をうかがう</h3><p>売り場の種類、商品の数、出荷までの流れをうかがいます。2営業日以内に、できるかどうかと費用の目安をメールでお返しします。</p></li>
+<li><h3>範囲と金額を決める</h3><p>作るもの、作らないものを書面にします。お見積書の金額が確定金額です。話しながら決めたい方には、30分のオンライン相談（1,000円・税込、ご発注時に差し引き）もあります。</p></li>
+<li><h3>作って、お手元のデータで確かめる</h3><p>期間の目安は、10万〜20万円の内容で1〜2週間です。</p></li>
+<li><h3>納品のあと</h3><p>約束した仕様どおりに動かない場合は、納品完了日から14日以内にお知らせください。最大2回まで修正し、それでも直らなければ全額を返金します。くわしい条件は<a href="/business.html">お取引条件</a>に載せています。</p></li>
+</ol></div></section>
+<section class="band"><div class="wrap"><h2 class="rv">よくある質問</h2><details><summary>今のカートは変えずにできますか？</summary><p>はい。今のカートやモールはそのままで、間をつなぐ形を基本にしています。接続できるかは、サービス名と契約の種類を見てお答えします。</p></details><details><summary>在庫の反映は何秒でしますか？</summary><p>つなぐ先の決まりで変わります。数分おきになることもあるため、その間に売れる分の安全在庫を一緒に決めます。</p></details></div></section>
+<section id="ask"><div class="wrap center"><h2 class="rv"><span class="nb">できるかどうかと、</span><span class="nb">費用の目安を</span><span class="nb">お答えします。</span></h2>
+<p class="lead rv">わかる範囲だけで大丈夫です。ファイルや写真は、こちらからの返信のあとにお預かりします。</p></div>
+<div class="wrap"><form id="form" novalidate>
+<label for="f-msg">売り場の種類と、1日の注文の数は？ <i>必須</i></label><textarea id="f-msg" name="message" rows="4" required placeholder="例：自社サイトとモール2つ、あとFAX。1日40件くらい。商品は300点"></textarea>
+<label for="f-name">お名前 <i>必須</i></label><input id="f-name" name="name" type="text" required autocomplete="name">
+<label for="f-company">会社名・屋号</label><input id="f-company" name="company" type="text" autocomplete="organization">
+<label for="f-email">メールアドレス <i>必須</i></label><input id="f-email" name="email" type="email" required autocomplete="email">
+<div class="row"><div><label for="f-revenue">年商 <i>必須</i></label><select id="f-revenue" name="revenue" required><option value="">選ぶ</option><option value="1億未満">1億円未満</option><option value="1〜10億">1億〜10億円</option><option value="10億超">10億円超</option></select></div><div><label for="f-staff">従業員数 <i>必須</i></label><select id="f-staff" name="staff" required><option value="">選ぶ</option><option value="〜5人">〜5人</option><option value="6〜50人">6〜50人</option><option value="51人〜">51人〜</option></select></div><div><label for="f-firstBudget">初回の予算 <i>必須</i></label><select id="f-firstBudget" name="firstBudget" required><option value="">選ぶ</option><option value="10万未満">10万円未満</option><option value="10〜30万">10万〜30万円</option><option value="30万超">30万円超</option></select></div></div>
+<button class="btn" type="submit"><span class="nb">できるかどうかと</span><span class="nb">費用の目安を聞く</span></button>
+<p class="hint">法人・個人事業主の方が対象です。2営業日以内にメールで返信します。営業電話はしません。</p>
+<div class="msg bad" id="inv" role="alert" hidden>「必須」の欄と、メールアドレスの形をご確認ください。</div>
+<div class="msg" id="ok" role="status" hidden>ありがとうございます。2営業日以内にメールで返信します。</div>
+<div class="msg bad" id="ng" role="alert" hidden>送信できませんでした。お手数ですが <a href="https://lin.ee/6oiBlzj" target="_blank" rel="noopener">公式LINE</a> からお願いします。</div>
+</form></div></section>
+<section class="band" style="padding:48px 0"><div class="wrap"><h3>ほかのお悩み</h3><ul class="list" style="margin-top:16px"><li><a href="/soudan/macro.html"><b>作った人がいないマクロ</b><span>マクロの点検</span><i>触ってみる</i></a></li><li><a href="/soudan/meibo.html"><b>顧客名簿の重複・表記ゆれ</b><span>重複の候補さがし</span><i>触ってみる</i></a></li><li><a href="/soudan/yoyaku.html"><b>予約の重なり・受け漏れ</b><span>試せる予約表（架空の1日）</span><i>触ってみる</i></a></li></ul></div></section>
+</main>
+<footer><div class="wrap"><p><a href="/soudan/">お悩みの一覧</a><a href="/">できることカタログ</a><a href="/business.html">お取引条件</a><a href="/privacy.html">プライバシーポリシー</a></p><p>© 2026 AI Flow Works</p></div></footer>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  var $ = AFW.$;
+  $('form').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var f = ev.target, v = function(n){ return f.elements[n].value.trim(); };
+    $('ok').hidden = $('ng').hidden = $('inv').hidden = true;
+    if(!v('message') || !v('name') || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email')) || !v('revenue') || !v('staff') || !v('firstBudget')){ $('inv').hidden = false; return; }
+    var src = window.AFW_SRC ? AFW_SRC('soudan_zaiko') : '流入：'+(document.referrer||'直接')+' '+(location.search||'');
+    var body = {name:v('name'), company:v('company'), email:v('email'), message:'── 相談ページ：注文の転記・在庫のズレ ──\n【年商】'+v('revenue')+'\n【従業員数】'+v('staff')+'\n【初回の予算】'+v('firstBudget')+'\n'+v('message')+'\n'+src, budget:''};
+    var btn = f.querySelector('button[type=submit]'); btn.disabled = true;
+    fetch('https://script.google.com/macros/s/AKfycbyN_zdve66TxQl8R6g4wj2vm2fBobxoHEV_C2CQ1S176xlmCtPI7LdUbbNT2fO_olN1/exec', {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(body)})
+      .then(function(r){ return r.json(); })
+      .then(function(j){ if(!j || j.status !== 'ok') throw new Error('send failed'); $('ok').hidden = false; f.reset(); AFW.ev('generate_lead', {form_id:'soudan_zaiko', page:'soudan_zaiko'}); })
+      .catch(function(){ $('ng').hidden = false; })
+      .finally(function(){ btn.disabled = false; });
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light only">
+<title>作った人が辞めたエクセルマクロの引き継ぎ｜止まる所を先に見つける点検</title>
+<meta name="description" content="前任者が作ったエクセルのマクロが動かない、直せる人がいない。マクロの文章を貼ると、パソコンの入れ替えで止まりやすい所や、試すと危ない所を行番号つきで見つけます。">
+<meta property="og:title" content="そのマクロ、作った人はもういない。">
+<meta property="og:description" content="前任者が作ったエクセルのマクロが動かない、直せる人がいない。マクロの文章を貼ると、パソコンの入れ替えで止まりやすい所や、試すと危ない所を行番号つきで見つけます。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ai-flow-works.com/soudan/macro.html">
+<meta property="og:image" content="https://ai-flow-works.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ai-flow-works.com/soudan/macro.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "そのマクロ、作った人はもういない。", "description": "前任者が作ったエクセルのマクロが動かない、直せる人がいない。マクロの文章を貼ると、パソコンの入れ替えで止まりやすい所や、試すと危ない所を行番号つきで見つけます。", "inLanguage": "ja", "url": "https://ai-flow-works.com/soudan/macro.html", "publisher": {"@type": "Organization", "name": "AI Flow Works", "url": "https://ai-flow-works.com/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet"></noscript>
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/soudan/soudan.css">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EDE4GD3W09"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-EDE4GD3W09');
+</script>
+<script src="/src.js" defer></script>
+<script src="/soudan/common.js" defer></script>
+<script src="/soudan/macro.js" defer></script>
+</head>
+<body data-page="soudan_macro">
+<header><div class="wrap"><a class="logo" href="/"><img src="/logo-mark.png" alt="" width="28" height="28">AI Flow Works</a><a class="btn" href="#ask">相談する</a></div></header>
+<main>
+<div class="hero"><div class="wrap"><h1><span class="nb">そのマクロ、</span><span class="nb">作った人は</span><span class="nb">もういない。</span></h1><p class="sub">毎月動いてはいるけれど、誰も中身を知らない。止まってから慌てる前に、止まりやすい所と、試すと危ない所を見つけておきましょう。</p>
+<div class="cta"><a class="btn" href="#ask"><span class="nb">うちの場合を</span><span class="nb">聞いてみる</span></a><a href="#tool">まず触ってみる</a></div>
+<div class="tool" id="tool"><h2>マクロの点検</h2><p class="how">マクロの文章を貼り付けると、注意が要る所を行番号つきで出します。マクロは動かしません。</p>
+<label for="code">マクロの文章</label><textarea id="code" rows="9" spellcheck="false" placeholder="エクセルで Alt キーを押しながら F11 → 左の一覧の「標準モジュール」の下にある Module1 をダブルクリック → 出てきた文章を全部選んでコピー"></textarea>
+<div class="bar"><button type="button" class="btn" id="scan">点検する</button><button type="button" class="btn ghost" id="sample">見本で試す</button><button type="button" class="btn ghost" id="copy" hidden>結果を相談の文章に入れる</button></div>
+<div class="out" id="out" aria-live="polite"></div>
+<p class="local">入力した内容は、この画面の中だけで計算します。どこにも送りません。「結果を相談の文章に入れる」を押した時も、写すのは件数だけです。処理の名前やマクロの中身は写しません。</p></div></div></div>
+<section class="band"><div class="wrap"><h2 class="rv"><span class="nb">直す前に、</span><span class="nb">自分でできる3つ。</span></h2><div class="ways"><div class="way rv"><div class="when">今日できる</div><div><h3>ファイルごと写しを取る</h3><p>日付をつけて別の場所へ。マクロが開いている先のファイルも一緒に残します。</p></div></div><div class="way rv"><div class="when">30分でできる</div><div><h3>動かす手順を書き残す</h3><p>誰が、いつ、どのボタンを押し、何が出れば成功か。中身が読めなくても、これがあるだけで直す側の手がかりになります。</p></div></div><div class="way rv"><div class="when">急に動かなくなった</div><div><h3>まず「ブロック」を疑う</h3><p>メールやWebから受け取ったファイルのマクロは、Office が既定で止めます。中身の故障とは限りません。安全な出どころと確かめてから、社内の決まりに沿って許可してください。</p></div></div></div><p class="src">出典：<a href="https://learn.microsoft.com/ja-jp/microsoft-365-apps/security/internet-macros-blocked" target="_blank" rel="noopener">Microsoft「インターネットからのマクロは、Office で既定でブロックされます」</a>（2026年12月30日に確認）</p></div></section>
+<section><div class="wrap"><h2 class="rv">できる事と、できない事</h2><div class="can"><div class="rv"><h3>できる事</h3><ul><li>今のマクロを読み、何をしているかを日本語の手順書にする</li><li>パソコンや Office の入れ替えで止まった所を直す</li><li>要らない処理を落として、短く作り直す</li><li>マクロをやめて、別の仕組みへ移す</li></ul></div><div class="rv"><h3>できない事・お受けしない事</h3><ul><li>開くためのパスワードが分からないファイルの解除</li><li>もとの計算の決まりが分からないまま「正しい」と保証すること。過去の結果と突き合わせて、合う・合わないをお見せします</li></ul></div></div></div></section>
+<section><div class="wrap"><h2 class="rv">進め方と料金</h2><p class="price rv">10万円〜<small style="font-size:.5em">（税込）が目安</small></p>
+<p class="lead rv">内容をうかがい、作る前に金額を確定します。外部サービスの利用料などが別にかかる場合は、どちらが負担するかと月額の目安を見積もりに書きます。</p>
+<ol class="flow rv" style="margin-top:36px;max-width:760px">
+<li><h3>状況をうかがう</h3><p>マクロの役割と、止まると困る日をうかがいます。2営業日以内に、できるかどうかと費用の目安をメールでお返しします。</p></li>
+<li><h3>範囲と金額を決める</h3><p>作るもの、作らないものを書面にします。お見積書の金額が確定金額です。話しながら決めたい方には、30分のオンライン相談（1,000円・税込、ご発注時に差し引き）もあります。</p></li>
+<li><h3>作って、お手元のデータで確かめる</h3><p>期間の目安は、10万〜20万円の内容で1〜2週間です。</p></li>
+<li><h3>納品のあと</h3><p>約束した仕様どおりに動かない場合は、納品完了日から14日以内にお知らせください。最大2回まで修正し、それでも直らなければ全額を返金します。くわしい条件は<a href="/business.html">お取引条件</a>に載せています。</p></li>
+</ol></div></section>
+<section class="band"><div class="wrap"><h2 class="rv">よくある質問</h2><details><summary>ファイルをそのまま渡しても大丈夫ですか？</summary><p>お名前や金額などを架空の内容に置き換えた写しをお願いしています。置き換えが難しい時は、進め方からご相談ください。</p></details><details><summary>直すのと作り直すの、どちらが安いですか？</summary><p>中身を見るまでは分かりません。点検の結果をもとに、直す場合と作り直す場合の両方の金額をお出しします。</p></details></div></section>
+<section id="ask"><div class="wrap center"><h2 class="rv"><span class="nb">できるかどうかと、</span><span class="nb">費用の目安を</span><span class="nb">お答えします。</span></h2>
+<p class="lead rv">わかる範囲だけで大丈夫です。ファイルや写真は、こちらからの返信のあとにお預かりします。</p></div>
+<div class="wrap"><form id="form" novalidate>
+<label for="f-msg">そのマクロは何をしていて、今どうなっていますか？ <i>必須</i></label><textarea id="f-msg" name="message" rows="4" required placeholder="例：毎月の請求データをまとめるマクロ。先月パソコンを替えたら動かない。作った人は退職済み"></textarea>
+<label for="f-name">お名前 <i>必須</i></label><input id="f-name" name="name" type="text" required autocomplete="name">
+<label for="f-company">会社名・屋号</label><input id="f-company" name="company" type="text" autocomplete="organization">
+<label for="f-email">メールアドレス <i>必須</i></label><input id="f-email" name="email" type="email" required autocomplete="email">
+<div class="row"><div><label for="f-revenue">年商 <i>必須</i></label><select id="f-revenue" name="revenue" required><option value="">選ぶ</option><option value="1億未満">1億円未満</option><option value="1〜10億">1億〜10億円</option><option value="10億超">10億円超</option></select></div><div><label for="f-staff">従業員数 <i>必須</i></label><select id="f-staff" name="staff" required><option value="">選ぶ</option><option value="〜5人">〜5人</option><option value="6〜50人">6〜50人</option><option value="51人〜">51人〜</option></select></div><div><label for="f-firstBudget">初回の予算 <i>必須</i></label><select id="f-firstBudget" name="firstBudget" required><option value="">選ぶ</option><option value="10万未満">10万円未満</option><option value="10〜30万">10万〜30万円</option><option value="30万超">30万円超</option></select></div></div>
+<button class="btn" type="submit"><span class="nb">できるかどうかと</span><span class="nb">費用の目安を聞く</span></button>
+<p class="hint">法人・個人事業主の方が対象です。2営業日以内にメールで返信します。営業電話はしません。</p>
+<div class="msg bad" id="inv" role="alert" hidden>「必須」の欄と、メールアドレスの形をご確認ください。</div>
+<div class="msg" id="ok" role="status" hidden>ありがとうございます。2営業日以内にメールで返信します。</div>
+<div class="msg bad" id="ng" role="alert" hidden>送信できませんでした。お手数ですが <a href="https://lin.ee/6oiBlzj" target="_blank" rel="noopener">公式LINE</a> からお願いします。</div>
+</form></div></section>
+<section class="band" style="padding:48px 0"><div class="wrap"><h3>ほかのお悩み</h3><ul class="list" style="margin-top:16px"><li><a href="/soudan/meibo.html"><b>顧客名簿の重複・表記ゆれ</b><span>重複の候補さがし</span><i>触ってみる</i></a></li><li><a href="/soudan/yoyaku.html"><b>予約の重なり・受け漏れ</b><span>試せる予約表（架空の1日）</span><i>触ってみる</i></a></li><li><a href="/soudan/zaiko.html"><b>注文の転記・在庫のズレ</b><span>同じ注文を、2つのやり方に流す</span><i>触ってみる</i></a></li></ul></div></section>
+</main>
+<footer><div class="wrap"><p><a href="/soudan/">お悩みの一覧</a><a href="/">できることカタログ</a><a href="/business.html">お取引条件</a><a href="/privacy.html">プライバシーポリシー</a></p><p>© 2026 AI Flow Works</p></div></footer>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  var $ = AFW.$;
+  $('form').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var f = ev.target, v = function(n){ return f.elements[n].value.trim(); };
+    $('ok').hidden = $('ng').hidden = $('inv').hidden = true;
+    if(!v('message') || !v('name') || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email')) || !v('revenue') || !v('staff') || !v('firstBudget')){ $('inv').hidden = false; return; }
+    var src = window.AFW_SRC ? AFW_SRC('soudan_macro') : '流入：'+(document.referrer||'直接')+' '+(location.search||'');
+    var body = {name:v('name'), company:v('company'), email:v('email'), message:'── 相談ページ：作った人がいないマクロ ──\n【年商】'+v('revenue')+'\n【従業員数】'+v('staff')+'\n【初回の予算】'+v('firstBudget')+'\n'+v('message')+'\n'+src, budget:''};
+    var btn = f.querySelector('button[type=submit]'); btn.disabled = true;
+    fetch('https://script.google.com/macros/s/AKfycbyN_zdve66TxQl8R6g4wj2vm2fBobxoHEV_C2CQ1S176xlmCtPI7LdUbbNT2fO_olN1/exec', {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(body)})
+      .then(function(r){ return r.json(); })
+      .then(function(j){ if(!j || j.status !== 'ok') throw new Error('send failed'); $('ok').hidden = false; f.reset(); AFW.ev('generate_lead', {form_id:'soudan_macro', page:'soudan_macro'}); })
+      .catch(function(){ $('ng').hidden = false; })
+      .finally(function(){ btn.disabled = false; });
+  });
+});
+</script>
+</body>
+</html>
